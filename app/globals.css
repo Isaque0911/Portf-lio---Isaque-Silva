@@ -12,15 +12,42 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Gradiente percorrendo os 4 cantos */
+@keyframes gradientFlow {
+  0%   { background-position: 0% 0%; }
+  25%  { background-position: 100% 0%; }
+  50%  { background-position: 100% 100%; }
+  75%  { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Rotação suave de matiz pra variar as cores ao longo do tempo */
+@keyframes hueDrift {
+  0%   { filter: hue-rotate(0deg); }
+  50%  { filter: hue-rotate(25deg); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+.bg-pastel-mesh {
+  background: linear-gradient(
+    135deg,
+    #FFD1DC 0%,
+    #FFB7C5 14%,
+    #AEC6CF 28%,
+    #C4B5FD 42%,
+    #BFE3C0 56%,
+    #FFF1A8 70%,
+    #FFB7C5 84%,
+    #FFD1DC 100%
+  );
+  background-size: 400% 400%;
+  animation:
+    gradientFlow 22s ease-in-out infinite,
+    hueDrift 30s ease-in-out infinite;
+}
+
+/* Textura subtil de ruído */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
